@@ -690,8 +690,8 @@ wheels = [
 
 [[package]]
 name = "indy-compta"
-version = "0.0.0.post15.dev0+bb23dc0"
-source = { git = "https://github.com/stephaneberle9/python-indy-compta.git?branch=main#bb23dc038bef071d03bc1153f75baf96cc53e4e5" }
+version = "0.0.0.post16.dev0+376e042"
+source = { git = "https://github.com/stephaneberle9/python-indy-compta.git?branch=main#376e0424e96bef03a257ac7b58f66da1d3b4ef9c" }
 dependencies = [
     { name = "httpx2" },
 ]

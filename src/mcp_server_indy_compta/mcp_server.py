@@ -69,7 +69,10 @@ async def get_transaction_filters() -> dict[str, Any]:
         "start_date / end_date (ISO 8601 date strings, e.g. '2024-01-01'), "
         "transaction_type (entry-method filter: 'caisse' / 'manuel' / 'divers' from "
         "get_transaction_filters — there is NO income/expense type; split those by the sign "
-        "of amountInCents: negative = expense, positive = income/refund)."
+        "of amountInCents: negative = expense, positive = income/refund). "
+        "Each transaction carries transactionId (alias _id), date, description, "
+        "totalAmountInCents (alias amountInCents) and receiptIds (empty = no receipt "
+        "attached); the result carries the total count as nbTransactions."
     ),
 )
 async def list_transactions(
@@ -130,7 +133,7 @@ async def list_pending_transactions() -> dict[str, Any]:
         "The underlying Indy endpoint also returns the account-wide pool of unattached "
         "receipts (pairingStatus 'UNRELATED'); this tool filters those out and returns "
         "only the attached ones (pairingStatus 'PAIRED'), so an empty 'receipts' list means "
-        "the transaction has no receipt. (A transaction object's own 'receipts'/'receiptIds' "
+        "the transaction has no receipt. (A transaction object's own 'receiptIds' "
         "field lists the same attachments — prefer it when you already have the transaction.)"
     ),
 )
@@ -444,12 +447,12 @@ def unreceipted_transactions(start_date: str, end_date: str) -> list[Message]:
             f"1. Call `list_all_transactions` with start_date='{start_date}', "
             f"end_date='{end_date}' (no transaction_type). Keep only expenses: "
             f"transactions with a negative `amountInCents`.\n"
-            f"2. A transaction is missing its justificatif when its own `receipts` "
+            f"2. A transaction is missing its justificatif when its own `receiptIds` "
             f"array is empty — read that field directly. Do NOT call "
             f"`get_receipts_for_transaction` per transaction just to check presence: "
             f"that endpoint also returns the account-wide pool of unattached receipts, "
             f"so its raw list is never empty.\n"
-            f"3. Collect all transactions whose `receipts` array is empty.\n"
+            f"3. Collect all transactions whose `receiptIds` array is empty.\n"
             f"4. Present the results as a markdown table: "
             f"Date | Description | Amount (€) | Category.\n"
             f"5. State the total number and combined value of transactions missing receipts.\n"
